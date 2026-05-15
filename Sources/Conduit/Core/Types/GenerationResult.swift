@@ -168,6 +168,7 @@ extension GenerationResult {
             content: .text(text),
             metadata: MessageMetadata(
                 tokenCount: tokenCount,
+                inputTokenCount: usage?.promptTokens,
                 generationTime: generationTime,
                 tokensPerSecond: tokensPerSecond,
                 toolCalls: toolCalls.isEmpty ? nil : toolCalls

@@ -21,8 +21,11 @@ import Foundation
 /// ```
 public struct MessageMetadata: Sendable, Hashable, Codable {
 
-    /// Number of tokens in the message.
+    /// Number of output tokens in the message.
     public var tokenCount: Int?
+    
+    /// Number of input tokens in the message
+    public var inputTokenCount: Int?
 
     /// Time taken to generate this message (in seconds).
     public var generationTime: TimeInterval?
@@ -52,6 +55,7 @@ public struct MessageMetadata: Sendable, Hashable, Codable {
     ///   - custom: Custom key-value pairs for application-specific data.
     public init(
         tokenCount: Int? = nil,
+        inputTokenCount: Int? = nil,
         generationTime: TimeInterval? = nil,
         model: String? = nil,
         tokensPerSecond: Double? = nil,
@@ -59,6 +63,7 @@ public struct MessageMetadata: Sendable, Hashable, Codable {
         toolCalls: [Transcript.ToolCall]? = nil
     ) {
         self.tokenCount = tokenCount
+        self.inputTokenCount = inputTokenCount
         self.generationTime = generationTime
         self.model = model
         self.tokensPerSecond = tokensPerSecond
