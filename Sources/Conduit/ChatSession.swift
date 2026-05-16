@@ -555,6 +555,7 @@ public final class ChatSession<Provider: AIProvider & TextGenerator>: @unchecked
                         generationTime: result.generationTime,
                         model: currentModel.rawValue,
                         tokensPerSecond: result.tokensPerSecond,
+                        providerExtra: result.providerExtra,
                         toolCalls: result.toolCalls.isEmpty ? nil : result.toolCalls
                     )
                 )

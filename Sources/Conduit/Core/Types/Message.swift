@@ -35,6 +35,9 @@ public struct MessageMetadata: Sendable, Hashable, Codable {
 
     /// Tokens generated per second (throughput).
     public var tokensPerSecond: Double?
+    
+    /// Custom provider-specific metadata
+    public var providerExtra: [String: String]?
 
     /// Custom application-specific metadata.
     public var custom: [String: String]?
@@ -59,6 +62,7 @@ public struct MessageMetadata: Sendable, Hashable, Codable {
         generationTime: TimeInterval? = nil,
         model: String? = nil,
         tokensPerSecond: Double? = nil,
+        providerExtra: [String: String]? = nil,
         custom: [String: String]? = nil,
         toolCalls: [Transcript.ToolCall]? = nil
     ) {
@@ -67,6 +71,7 @@ public struct MessageMetadata: Sendable, Hashable, Codable {
         self.generationTime = generationTime
         self.model = model
         self.tokensPerSecond = tokensPerSecond
+        self.providerExtra = providerExtra
         self.custom = custom
         self.toolCalls = toolCalls
     }
